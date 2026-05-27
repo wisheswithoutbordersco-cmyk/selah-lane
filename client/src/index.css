@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MONASTIC PALETTE — black + white + gray. NO pink. NO magenta. NO coral. NO gold.
+   Only exception: --warm (hsl 18 75% 62%) for the streak flame icon. */
+
+/* LIGHT MODE fallback (app always runs dark) */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+  --background: 0 0% 96%;
+  --foreground: 0 0% 8%;
+  --border: 0 0% 84%;
+  --card: 0 0% 98%;
+  --card-foreground: 0 0% 8%;
+  --card-border: 0 0% 88%;
+  --sidebar: 0 0% 94%;
+  --sidebar-foreground: 0 0% 8%;
+  --sidebar-border: 0 0% 86%;
+  --sidebar-primary: 0 0% 20%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 0 0% 88%;
+  --sidebar-accent-foreground: 0 0% 8%;
+  --sidebar-ring: 0 0% 20%;
+  --popover: 0 0% 97%;
+  --popover-foreground: 0 0% 8%;
+  --popover-border: 0 0% 84%;
+  --primary: 0 0% 92%;
+  --primary-foreground: 0 0% 5%;
+  --secondary: 0 0% 60%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 90%;
+  --muted-foreground: 0 0% 38%;
+  --accent: 0 0% 88%;
+  --accent-foreground: 0 0% 8%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 0 0% 80%;
+  --ring: 0 0% 60%;
+  --warm: 18 75% 62%;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --radius: 1rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+  --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow-md: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 2px 4px -1px hsl(0 0% 0% / 0);
+  --shadow-lg: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 4px 6px -1px hsl(0 0% 0% / 0);
+  --shadow-xl: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 8px 10px -1px hsl(0 0% 0% / 0);
+  --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+/* DARK MODE — monastic near-black void. Default theme. */
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.06);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255, 255, 255, 0.03);
+  --elevate-2: rgba(255, 255, 255, 0.06);
+  --background: 0 0% 0%;
+  --foreground: 0 0% 93%;
+  --border: 0 0% 16%;
+  --card: 0 0% 3%;
+  --card-foreground: 0 0% 93%;
+  --card-border: 0 0% 10%;
+  --sidebar: 0 0% 4%;
+  --sidebar-foreground: 0 0% 93%;
+  --sidebar-border: 0 0% 14%;
+  --sidebar-primary: 0 0% 92%;
+  --sidebar-primary-foreground: 0 0% 5%;
+  --sidebar-accent: 0 0% 8%;
+  --sidebar-accent-foreground: 0 0% 93%;
+  --sidebar-ring: 0 0% 60%;
+  --popover: 0 0% 4%;
+  --popover-foreground: 0 0% 93%;
+  --popover-border: 0 0% 16%;
+  /* PRIMARY = off-white, SECONDARY = mid gray */
+  --primary: 0 0% 92%;
+  --primary-foreground: 0 0% 5%;
+  --secondary: 0 0% 60%;
+  --secondary-foreground: 0 0% 93%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 52%;
+  --accent: 0 0% 12%;
+  --accent-foreground: 0 0% 93%;
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 0 0% 93%;
+  --input: 0 0% 10%;
+  --ring: 0 0% 60%;
+  /* flame icon ONLY — single warm exception */
+  --warm: 18 75% 62%;
+  --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+  --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+  --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow-md: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 2px 4px -1px hsl(0 0% 0% / 0);
+  --shadow-lg: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 4px 6px -1px hsl(0 0% 0% / 0);
+  --shadow-xl: 0px 2px 0px 0px hsl(0 0% 0% / 0), 0px 8px 10px -1px hsl(0 0% 0% / 0);
+  --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 0% / 0);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  html, body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  /* PURE BLACK void with a subtle dark halo from the top */
+  body {
+    background-color: #000;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, hsla(0 0% 10% / 0.50), transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-feature-settings: 'ss01', 'ss02';
+  }
+
+  /* DIVIDER — neutral gray hairline */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsla(0 0% 100% / 0.12), transparent);
+  }
+
+  /* HYPER-BLACK CARDS */
+  .glass-card {
+    background: hsla(0 0% 2% / 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid hsla(0 0% 100% / 0.06);
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 1px 0 hsla(0 0% 100% / 0.03),
+      0 30px 80px -40px hsla(0 0% 0% / 0.9);
+  }
+
+  /* Verse-of-the-day card — same hyper-black, faint white hairline */
+  .glass-card-verse {
+    background: hsla(0 0% 2% / 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid hsla(0 0% 100% / 0.10);
+    border-radius: 1.25rem;
+    box-shadow:
+      inset 0 1px 0 hsla(0 0% 100% / 0.04),
+      0 30px 80px -40px hsla(0 0% 0% / 0.9);
+  }
+
+  .sunset-wash {
+    display: none;
+  }
+
+  /* DISPLAY TEXT — solid white, NO gradient, NO color */
+  .gold-text {
+    color: hsl(0 0% 92%);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .copper-text {
+    color: hsl(0 0% 75%);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  /* GLOW — neutral white glow only */
+  .gold-glow {
+    box-shadow:
+      0 0 24px -8px hsla(0 0% 100% / 0.10),
+      inset 0 1px 0 hsla(0 0% 100% / 0.06);
+  }
+
+  .copper-glow {
+    box-shadow:
+      0 0 24px -8px hsla(0 0% 100% / 0.08),
+      inset 0 1px 0 hsla(0 0% 100% / 0.04);
+  }
+
+  /* Gradient utilities — neutral gray only */
+  .sunset-gradient {
+    background: linear-gradient(135deg, hsl(0 0% 12%) 0%, hsl(0 0% 22%) 100%);
+  }
+  .sunset-gradient-soft {
+    background: linear-gradient(135deg, hsla(0 0% 12% / 0.30) 0%, hsla(0 0% 22% / 0.25) 100%);
+  }
+  .sunset-radial {
+    background:
+      radial-gradient(ellipse 70% 60% at 0% 0%, hsla(0 0% 15% / 0.40), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, hsla(0 0% 10% / 0.20), transparent 70%);
+  }
+  .sunset-border {
+    border-image: linear-gradient(135deg, hsl(0 0% 30%), hsl(0 0% 20%)) 1;
+  }
+  .sunset-text-coral { color: hsl(0 0% 70%); }
+  .sunset-text-magenta { color: hsl(0 0% 60%); }
+  .sunset-text-dusk { color: hsl(0 0% 55%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .no-default-hover-elevate {
+  }
+  .no-default-active-elevate {
+  }
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* Marquee for long mini-player titles */
+  .marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 14s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Candle / ember flicker for Surrender burn flow */
+  @keyframes ember-flicker {
+    0%, 100% { opacity: 0.85; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-2px) scale(1.06); }
+  }
+  .ember-flicker { animation: ember-flicker 1.2s ease-in-out infinite; }
+}
